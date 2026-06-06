@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SynaptiX AI Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050816;--card:#111827cc;--text:#eef2ff;--c1:#00c6ff;--c2:#7c3aed}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-2}
+nav{position:fixed;top:0;width:100%;padding:18px 5%;display:flex;justify-content:space-between;background:#00000055;backdrop-filter:blur(14px);z-index:999}
+nav a{color:white;text-decoration:none;margin:0 12px}
+.logo{font-weight:800;color:var(--c1)}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.hero h1{
+    font-size:5rem;
+    background:linear-gradient(90deg,var(--c1),var(--c2));
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+.hero p{max-width:850px;margin:20px auto}
+.btn{padding:14px 24px;border:none;border-radius:12px;background:linear-gradient(90deg,var(--c1),var(--c2));color:white;cursor:pointer}
+section{padding:90px 6%}
+h2{text-align:center;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);padding:25px;border-radius:20px;border:1px solid #ffffff18;backdrop-filter:blur(10px);transition:.4s}
+.card:hover{transform:translateY(-10px)}
+.price{color:#22c55e;font-weight:700;font-size:1.3rem;margin:10px 0}
+.metrics,.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.metric,.client{background:var(--card);padding:20px;border-radius:18px;text-align:center}
+.num{font-size:2rem;color:var(--c1);font-weight:800}
+.chart{height:300px;background:var(--card);border-radius:20px;padding:20px}
+.bar{display:inline-block;width:14%;margin:0 2%;background:linear-gradient(var(--c1),var(--c2));vertical-align:bottom}
+.chat{position:fixed;bottom:20px;left:20px;background:var(--card);width:300px;padding:15px;border-radius:15px}
+.chat input{width:100%;padding:8px}
+.cart{position:fixed;bottom:20px;right:20px;width:300px;background:var(--card);padding:15px;border-radius:15px}
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.fade.show{opacity:1;transform:none}
+footer{text-align:center;padding:40px}
+@media(max-width:768px){.hero h1{font-size:2.8rem}.cart,.chat{position:static;width:100%;margin:20px auto}}
+</style>
+</head>
+<body>
+<canvas id='bg'></canvas>
+<nav>
+<div class='logo'>SynaptiX AI Enterprise</div>
+<div>
+<a href='#productos'>Productos</a>
+<a href='#equipo'>Equipo</a>
+<a href='#clientes'>Clientes</a>
+</div>
+</nav>
+
+<section class='hero'>
+<div>
+<h1>Inteligencia Artificial para Empresas Modernas</h1>
+<p>SynaptiX AI desarrolla soluciones empresariales de automatización, analítica predictiva y asistentes inteligentes para organizaciones de alto rendimiento.</p>
+<button class='btn'>Solicitar Reunión Ejecutiva</button>
+</div>
+</section>
+
+<section class='fade'>
+<h2>Visión Corporativa</h2>
+<div class='grid'>
+<div class='card'><h3>Innovación</h3><p>Desarrollar tecnología escalable para Latinoamérica.</p></div>
+<div class='card'><h3>Productividad</h3><p>Optimizar procesos mediante automatización inteligente.</p></div>
+<div class='card'><h3>Crecimiento</h3><p>Impulsar la transformación digital empresarial.</p></div>
+</div>
+</section>
+
+<section id='productos' class='fade'>
+<h2>Portafolio de Soluciones</h2>
+<div class='grid'>
+<div class='card'><h3>SynaptiChat</h3><p>Asistente empresarial.</p><div class='price'>$299</div><button class='btn' onclick="add('SynaptiChat',299)">Agregar</button></div>
+<div class='card'><h3>Analytics Pro</h3><p>Predicción de ventas.</p><div class='price'>$499</div><button class='btn' onclick="add('Analytics Pro',499)">Agregar</button></div>
+<div class='card'><h3>Flow Enterprise</h3><p>Automatización.</p><div class='price'>$799</div><button class='btn' onclick="add('Flow Enterprise',799)">Agregar</button></div>
+<div class='card'><h3>Vision AI</h3><p>Visión computacional.</p><div class='price'>$999</div><button class='btn' onclick="add('Vision AI',999)">Agregar</button></div>
+</div>
+</section>
+
+<section class='fade'>
+<h2>Indicadores Estratégicos</h2>
+<div class='metrics'>
+<div class='metric'><div class='num' data-t='250'>0</div>Empresas</div>
+<div class='metric'><div class='num' data-t='98'>0</div>% Satisfacción</div>
+<div class='metric'><div class='num' data-t='18'>0</div>Países</div>
+<div class='metric'><div class='num' data-t='1200000'>0</div>Procesos</div>
+</div>
+</section>
+
+<section class='fade'>
+<h2>Crecimiento Anual</h2>
+<div class='chart'>
+<div class='bar' style='height:25%'></div>
+<div class='bar' style='height:40%'></div>
+<div class='bar' style='height:55%'></div>
+<div class='bar' style='height:70%'></div>
+<div class='bar' style='height:90%'></div>
+</div>
+</section>
+
+<section id='clientes' class='fade'>
+<h2>Clientes Corporativos</h2>
+<div class='clients'>
+<div class='client'>Nova Group</div>
+<div class='client'>InnovaTech</div>
+<div class='client'>Global Retail</div>
+<div class='client'>Future Systems</div>
+</div>
+</section>
+
+<section id='equipo' class='fade'>
+<h2>Equipo Ejecutivo</h2>
+<div class='grid'>
+<div class='card'><h3>Jose Diaz</h3><p>Director Ejecutivo (CEO)</p></div>
+<div class='card'><h3>Asiri Benavente</h3><p>Directora de Tecnología (CTO)</p></div>
+<div class='card'><h3>Aarón Angulo</h3><p>Director de Operaciones (COO)</p></div>
+</div>
+</section>
+
+<section class='fade'>
+<h2>Testimonios</h2>
+<div class='grid'>
+<div class='card'>“La automatización redujo costos operativos significativamente.”</div>
+<div class='card'>“Incrementamos la productividad del equipo.”</div>
+<div class='card'>“Implementación rápida y resultados medibles.”</div>
+</div>
+</section>
+
+<div class='chat'>
+<h3>Asistente Virtual</h3>
+<input id='msg' placeholder='Escribe una consulta'>
+<button class='btn' onclick='bot()'>Enviar</button>
+<p id='r'>Listo para ayudarte.</p>
+</div>
+
+<div class='cart'>
+<h3>Carrito</h3>
+<ul id='list'></ul>
+<strong id='total'>$0</strong>
+</div>
+
+<footer>© 2026 SynaptiX AI Enterprise</footer>
+
+<script>
+let c=[];
+
+function add(n,p){
+    c.push({n,p});
+    list.innerHTML=c.map(x=>`<li>${x.n} - $${x.p}</li>`).join('');
+    total.textContent='$'+c.reduce((a,b)=>a+b.p,0);
+}
+
+function bot(){
+
+    const texto = msg.value.trim().toLowerCase();
+
+    if(!texto){
+        r.textContent="Escribe una consulta.";
+        return;
+    }
+
+    const respuestas = {
+        saludo:[
+            "¡Hola! Bienvenido a SynaptiX AI Enterprise.",
+            "Hola 👋 ¿Cómo puedo ayudarte hoy?",
+            "Un placer atenderte. ¿Qué información necesitas?"
+        ],
+
+        precios:[
+            "Nuestros planes comienzan desde $299 USD.",
+            "Las soluciones empresariales van desde $299 hasta $999 USD.",
+            "El precio depende del producto y del nivel de implementación requerido."
+        ],
+
+        productos:[
+            "Ofrecemos SynaptiChat, Analytics Pro, Flow Enterprise y Vision AI.",
+            "Nuestro catálogo incluye IA conversacional, automatización y analítica predictiva.",
+            "Disponemos de soluciones empresariales para productividad y transformación digital."
+        ],
+
+        synaptichat:[
+            "SynaptiChat automatiza conversaciones empresariales.",
+            "SynaptiChat ayuda a responder consultas internas y externas.",
+            "SynaptiChat mejora la atención mediante inteligencia artificial."
+        ],
+
+        analytics:[
+            "Analytics Pro predice ventas utilizando inteligencia artificial.",
+            "Analytics Pro identifica patrones y tendencias empresariales.",
+            "Analytics Pro transforma datos en decisiones estratégicas."
+        ],
+
+        flow:[
+            "Flow Enterprise automatiza procesos empresariales.",
+            "Flow Enterprise reduce tiempos operativos y tareas repetitivas.",
+            "Flow Enterprise mejora la eficiencia mediante automatización inteligente."
+        ],
+
+        vision:[
+            "Vision AI permite reconocimiento visual avanzado.",
+            "Vision AI analiza imágenes en tiempo real.",
+            "Vision AI utiliza visión computacional para detectar patrones."
+        ],
+
+        automatizacion:[
+            "La automatización reduce costos operativos.",
+            "La automatización permite aumentar la productividad empresarial.",
+            "La automatización inteligente mejora la eficiencia de los procesos."
+        ],
+
+        clientes:[
+            "Trabajamos con Nova Group, InnovaTech, Global Retail y Future Systems.",
+            "Nuestros clientes utilizan IA para acelerar su crecimiento.",
+            "Colaboramos con empresas de distintos sectores."
+        ],
+
+        reunion:[
+            "Podemos coordinar una reunión ejecutiva.",
+            "Nuestro equipo puede programar una demostración personalizada.",
+            "Será un gusto organizar una reunión con nuestros especialistas."
+        ],
+
+        ia:[
+            "La inteligencia artificial permite optimizar procesos empresariales.",
+            "La IA ayuda a tomar decisiones más rápidas y precisas.",
+            "Nuestras soluciones IA están orientadas a resultados medibles."
+        ],
+
+        gracias:[
+            "Gracias por visitar SynaptiX AI Enterprise.",
+            "Estamos a tu disposición para futuras consultas.",
+            "Ha sido un placer ayudarte."
+        ],
+
+        default:[
+            "Estoy procesando tu consulta.",
+            "¿Podrías proporcionar más detalles?",
+            "Puedo ayudarte con productos, IA y automatización."
+        ]
+    };
+
+    let lista;
+
+    if(texto.includes("hola") || texto.includes("buenas") || texto.includes("saludos"))
+        lista=respuestas.saludo;
+
+    else if(texto.includes("precio") || texto.includes("costo") || texto.includes("valor"))
+        lista=respuestas.precios;
+
+    else if(texto.includes("producto") || texto.includes("servicio"))
+        lista=respuestas.productos;
+
+    else if(texto.includes("synaptichat") || texto.includes("chat"))
+        lista=respuestas.synaptichat;
+
+    else if(texto.includes("analytics"))
+        lista=respuestas.analytics;
+
+    else if(texto.includes("flow"))
+        lista=respuestas.flow;
+
+    else if(texto.includes("vision"))
+        lista=respuestas.vision;
+
+    else if(texto.includes("automat"))
+        lista=respuestas.automatizacion;
+
+    else if(texto.includes("cliente"))
+        lista=respuestas.clientes;
+
+    else if(texto.includes("reunion") || texto.includes("demo") || texto.includes("contacto"))
+        lista=respuestas.reunion;
+
+    else if(texto.includes("ia") || texto.includes("inteligencia artificial"))
+        lista=respuestas.ia;
+
+    else if(texto.includes("gracias"))
+        lista=respuestas.gracias;
+
+    else
+        lista=respuestas.default;
+
+    r.textContent = lista[Math.floor(Math.random()*lista.length)];
+    msg.value="";
+}
+
+document.querySelectorAll('.num').forEach(e=>{
+    let t=+e.dataset.t,v=0;
+    (function f(){
+        v+=Math.ceil(t/70);
+        if(v<t){
+            e.textContent=v.toLocaleString();
+            requestAnimationFrame(f);
+        }else{
+            e.textContent=t.toLocaleString();
+        }
+    })();
+});
+
+const ob=new IntersectionObserver(x=>
+    x.forEach(i=>
+        i.isIntersecting&&i.target.classList.add('show')
+    )
+);
+
+document.querySelectorAll('.fade').forEach(e=>ob.observe(e));
+
+const cv=document.getElementById('bg');
+const ctx=cv.getContext('2d');
+
+function rs(){
+    cv.width=innerWidth;
+    cv.height=innerHeight;
+}
+
+rs();
+onresize=rs;
+
+let p=[...Array(100)].map(()=>({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    vx:(Math.random()-.5),
+    vy:(Math.random()-.5)
+}));
+
+(function a(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+
+    p.forEach(o=>{
+        o.x+=o.vx;
+        o.y+=o.vy;
+
+        if(o.x<0||o.x>innerWidth) o.vx*=-1;
+        if(o.y<0||o.y>innerHeight) o.vy*=-1;
+
+        ctx.beginPath();
+        ctx.arc(o.x,o.y,1.5,0,7);
+        ctx.fillStyle='#00c6ff';
+        ctx.fill();
+    });
+
+    requestAnimationFrame(a);
+})();
+</script>
+</body></html>
